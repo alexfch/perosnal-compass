@@ -6,6 +6,8 @@ export interface ReflectionInput {
   chapter: string;
   answer: string;
   recentAnswers: string[];
+  /** Earlier turns, newest first, so the model can see what it already said or asked. */
+  previous?: { answer: string; reply: string; skipped: boolean }[];
   /** Wording the person has corrected or rejected. The adapter must not repeat it. */
   corrections: { wording: string; status: "revised" | "rejected" }[];
 }
@@ -34,20 +36,24 @@ export class FixtureReflectionAdapter implements ReflectionAdapter {
 export interface StoredReflection {
   id: string;
   reply: string;
+  skipped: boolean;
   discoveries: { id: string; wording: string; type: string; status: string; revision: number }[];
 }
 
 /** Run the adapter once for a new message and store the result. Candidates always start as "proposed". */
 export async function storeReflection(db: Db, adapter: ReflectionAdapter, journeyId: string, messageId: string, chapter: string, answer: string): Promise<StoredReflection> {
-  const recent = await db.query<{ body: string }>(
-    `SELECT body FROM messages WHERE journey_id = $1 AND id <> $2 ORDER BY created_at DESC, id LIMIT 6`,
+  const recent = await db.query<{ body: string; reply: string | null; skipped: boolean | null }>(
+    `SELECT m.body, r.reply, r.skipped FROM messages m LEFT JOIN reflections r ON r.message_id = m.id
+     WHERE m.journey_id = $1 AND m.id <> $2 ORDER BY m.created_at DESC, m.id LIMIT 6`,
     [journeyId, messageId],
   );
   const corrections = await db.query<{ wording: string; status: "revised" | "rejected" }>(
     `SELECT wording, status FROM discoveries WHERE journey_id = $1 AND status IN ('revised','rejected')`,
     [journeyId],
   );
-  const out = await adapter.reflect({ chapter, answer, recentAnswers: recent.rows.map((r) => r.body), corrections: corrections.rows });
+  const out = await adapter.reflect({ chapter, answer, recentAnswers: recent.rows.map((r) => r.body),
+    previous: recent.rows.filter((r) => r.reply !== null).map((r) => ({ answer: r.body, reply: r.reply!, skipped: !!r.skipped })),
+    corrections: corrections.rows });
 
   return db.transaction(async (tx) => {
     const ref = await tx.query<{ id: string }>(
@@ -63,7 +69,7 @@ export async function storeReflection(db: Db, adapter: ReflectionAdapter, journe
 }
 
 export async function loadReflection(db: Db, messageId: string): Promise<StoredReflection | null> {
-  const ref = await db.query<{ id: string; reply: string }>(`SELECT id, reply FROM reflections WHERE message_id = $1`, [messageId]);
+  const ref = await db.query<{ id: string; reply: string; skipped: boolean }>(`SELECT id, reply, skipped FROM reflections WHERE message_id = $1`, [messageId]);
   if (!ref.rows[0]) return null;
   const d = await db.query<StoredReflection["discoveries"][number]>(
     `SELECT id, wording, type, status, revision FROM discoveries WHERE source_message_id = $1 ORDER BY created_at, id`,

@@ -80,3 +80,15 @@ Raters agreed on the invented mark in 30 of 45 replies. No model is selected: ev
 ### Interim model (owner's decision, 21 December 2026)
 
 Use `phi4-mini`, the best of the three, so the whole system runs; look for a better model later. It did not pass the test, so this is for fictional data only. Start with `npm run dev:local` (server; sets `OLLAMA_MODEL=phi4-mini` and seeds fixtures) and `npm run dev:client`, or the `server` and `client` entries in `.claude/launch.json`. Ollama must be running. First full turn through the client worked, and the reply invented an anniversary that was not in the answer: the adapter only rejects invented quotations, not invented facts. The model is used for reflections only; documents and the interim portrait still come from fixtures.
+
+## Pilot items added 22 December 2026
+
+Server: `GET /chapters/:chapter` (revisit, preview), `POST /journey/onboard`, `POST /messages/:id/reflect` and `/skip`, `GET /account/export`, `DELETE /account` (cascades; export leaves out the full review, which is web-only), `POST /transcriptions` (`src/voice.ts`, `transcribe.py`; off unless `WHISPER_MODEL` is set; audio deleted before the reply), `GET /features`, SMTP sender `src/smtp.ts` (on when `SMTP_USER` and `SMTP_PASS` are set; not tried against a real mail server). The model now sees its earlier replies and skips.
+
+Client: introduction with data explanation (draft wording, needs the owner's privacy notice), opening question with skip, chapter nav that opens finished and later chapters, chapter summary before finishing, change or reject a kept item, ask again for a missing reply, record button with level, time, stop and discard (shown only when voice is on), Your data screen, paste-the-link sign-in for phones. Microphone permission text added to iOS `Info.plist` and the Android manifest.
+
+Voice installed 22 December (owner approved): `.venv/` (Python, `apps/server/requirements.txt`; PyAV must stay below 19) and Whisper `small.en` in `.models/`, both git-ignored; `npm run dev:local` turns it on and runs the model offline. To recreate: `python3 -m venv .venv && .venv/bin/pip install -r apps/server/requirements.txt`, then `HF_HOME="$PWD/.models" .venv/bin/python -c 'from faster_whisper import download_model; download_model("small.en")'`. A synthetic `say` recording transcribed correctly through the server (about 2.5 s; "Jo" came out as "Joe").
+
+Not verified: a real voice, recording in any browser or phone, real email, the native builds with these screens, account deletion and download by hand in the client.
+
+Still not built: model-written documents, interim portrait and final narrative (waits on a good enough model), the `design/app.html` look beyond chapter colours and cards, deep link and secure token storage (need Capacitor plugins), skip for a whole chapter, serious-distress procedure, hosting, store releases, landing page, sharing mockup, exercise records, success measures.

@@ -29,6 +29,30 @@ function writeBlocked(journey: Journey, chapter: string) {
 const chapterParam = { type: "string", enum: CHAPTER_IDS } as const;
 const textProp = { type: "string", maxLength: MAX_TEXT } as const;
 
+/** A person's messages, each with its reflection and the discoveries it proposed. */
+export async function loadMessages(db: Db, journeyId: string, chapter?: string) {
+  const messages = await db.query<{ id: string; chapter: string; body: string; created_at: string }>(
+    `SELECT id, chapter, body, created_at FROM messages WHERE journey_id = $1 AND ($2::text IS NULL OR chapter = $2) ORDER BY created_at, id LIMIT 200`,
+    [journeyId, chapter ?? null],
+  );
+  const refs = await db.query<{ message_id: string; reply: string; skipped: boolean }>(
+    `SELECT r.message_id, r.reply, r.skipped FROM reflections r JOIN messages m ON m.id = r.message_id WHERE m.journey_id = $1`,
+    [journeyId],
+  );
+  const discs = await db.query<{ id: string; source_message_id: string; wording: string; type: string; status: string; revision: number }>(
+    `SELECT id, source_message_id, wording, type, status, revision FROM discoveries WHERE journey_id = $1 ORDER BY created_at, id`,
+    [journeyId],
+  );
+  const byMessage = new Map(refs.rows.map((r) => [r.message_id, r]));
+  return messages.rows.map((m) => {
+    const r = byMessage.get(m.id);
+    return {
+      ...m,
+      reflection: r ? { reply: r.reply, skipped: r.skipped, discoveries: discs.rows.filter((d) => d.source_message_id === m.id).map(({ source_message_id: _s, ...d }) => d) } : null,
+    };
+  });
+}
+
 export function registerWorkspaceRoutes(app: FastifyInstance, db: Db, adapter: ReflectionAdapter): void {
   const auth = requireAccount(db);
 
@@ -39,30 +63,14 @@ export function registerWorkspaceRoutes(app: FastifyInstance, db: Db, adapter: R
       `SELECT text, version FROM drafts WHERE journey_id = $1 AND chapter = $2`,
       [journey.id, journey.active_chapter],
     );
-    const messages = await db.query<{ id: string; chapter: string; body: string; created_at: string }>(
-      `SELECT id, chapter, body, created_at FROM messages WHERE journey_id = $1 ORDER BY created_at, id LIMIT 200`,
-      [journey.id],
-    );
-    // Each message carries its reflection and the discoveries it proposed, so a reopened device shows the same state.
-    const refs = await db.query<{ message_id: string; reply: string }>(
-      `SELECT r.message_id, r.reply FROM reflections r JOIN messages m ON m.id = r.message_id WHERE m.journey_id = $1`,
-      [journey.id],
-    );
-    const discs = await db.query<{ id: string; source_message_id: string; wording: string; type: string; status: string; revision: number }>(
-      `SELECT id, source_message_id, wording, type, status, revision FROM discoveries WHERE journey_id = $1 ORDER BY created_at, id`,
-      [journey.id],
-    );
-    const replyByMessage = new Map(refs.rows.map((r) => [r.message_id, r.reply]));
-    const withReflection = messages.rows.map((m) => ({
-      ...m,
-      reflection: replyByMessage.has(m.id)
-        ? { reply: replyByMessage.get(m.id)!, discoveries: discs.rows.filter((d) => d.source_message_id === m.id).map(({ source_message_id: _s, ...d }) => d) }
-        : null,
-    }));
+    const messages = await loadMessages(db, journey.id);
+    // Anyone who has already answered has seen the introduction, whatever the flag says.
+    const onboarded = messages.length > 0 || !!(await db.query(`SELECT 1 FROM journeys WHERE id = $1 AND onboarded_at IS NOT NULL`, [journey.id])).rows[0];
     return {
       journey: { status: journey.status, activeChapter: journey.active_chapter, version: journey.version },
       draft: { chapter: journey.active_chapter, text: draft.rows[0]?.text ?? "", version: draft.rows[0]?.version ?? 0 },
-      messages: withReflection,
+      messages,
+      onboarded,
     };
   });
 
@@ -172,6 +180,42 @@ export function registerWorkspaceRoutes(app: FastifyInstance, db: Db, adapter: R
       }
     },
   );
+
+  // The person has read how their words are handled. Skipping the opening question uses this too.
+  app.post("/journey/onboard", { preHandler: auth }, async (req) => {
+    const journey = await journeyFor(db, req.accountId!);
+    await db.query(`UPDATE journeys SET onboarded_at = COALESCE(onboarded_at, now()) WHERE id = $1`, [journey.id]);
+    return { onboarded: true };
+  });
+
+  const ownMessage = async (id: string, accountId: string) =>
+    (await db.query<{ id: string; journey_id: string; chapter: string; body: string }>(
+      `SELECT m.id, m.journey_id, m.chapter, m.body FROM messages m JOIN journeys j ON j.id = m.journey_id WHERE m.id = $1 AND j.account_id = $2`,
+      [id, accountId],
+    )).rows[0];
+  const idParams = { type: "object", required: ["id"], properties: { id: { type: "string", format: "uuid" } } } as const;
+
+  // Ask again for a reply that never arrived. An existing reply is returned as it is.
+  app.post<{ Params: { id: string } }>("/messages/:id/reflect", { preHandler: auth, schema: { params: idParams } }, async (req, reply) => {
+    const m = await ownMessage(req.params.id, req.accountId!);
+    if (!m) return reply.code(404).send({ error: "not_found" });
+    const existing = await loadReflection(db, m.id);
+    if (existing) return { reflection: existing };
+    try {
+      return { reflection: await storeReflection(db, adapter, m.journey_id, m.id, m.chapter, m.body) };
+    } catch (err) {
+      req.log.error({ err: err instanceof Error ? err.name : "reflection_failed" }, "reflection failed");
+      return reply.code(503).send({ error: "reflection_unavailable" });
+    }
+  });
+
+  // Leave the question in a reply unanswered. Later turns are told not to return to it.
+  app.post<{ Params: { id: string } }>("/messages/:id/skip", { preHandler: auth, schema: { params: idParams } }, async (req, reply) => {
+    const m = await ownMessage(req.params.id, req.accountId!);
+    if (!m) return reply.code(404).send({ error: "not_found" });
+    await db.query(`UPDATE reflections SET skipped = true WHERE message_id = $1`, [m.id]);
+    return { skipped: true };
+  });
 
   // Read one message. Another account's id looks exactly like an id that does not exist.
   app.get<{ Params: { id: string } }>(

@@ -1,0 +1,2 @@
+faster-whisper==1.2.1
+av<19  # 19 drops an argument faster-whisper 1.2.1 passes

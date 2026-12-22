@@ -54,12 +54,13 @@ export interface Message {
   chapter: string;
   body: string;
   created_at: string;
-  reflection: { reply: string; discoveries: Discovery[] } | null;
+  reflection: { reply: string; skipped?: boolean; discoveries: Discovery[] } | null;
 }
 export interface Workspace {
   journey: { status: string; activeChapter: string; version: number };
   draft: { chapter: string; text: string; version: number };
   messages: Message[];
+  onboarded: boolean;
 }
 export interface ChapterList {
   journey: { status: string; activeChapter: string; version: number };
@@ -120,3 +121,28 @@ export const refreshReview = () => api<Review>("POST", "/review/refresh");
 export const loadDocuments = () => api<DocumentsState>("GET", "/documents");
 export const generateDocuments = (reviewId: string, reviewRevision: number) => api<{ id: string; status: string }>("POST", "/documents/generate", { reviewId, reviewRevision });
 export const retryJob = (jobId: string) => api<{ id: string; status: string }>("POST", `/documents/jobs/${jobId}/retry`);
+
+export interface ChapterDetail {
+  id: string;
+  status: "upcoming" | "in_progress" | "completed";
+  after: string | null;
+  messages: Message[];
+}
+export const loadChapter = (id: string) => api<ChapterDetail>("GET", `/chapters/${id}`);
+export const onboard = () => api<{ onboarded: true }>("POST", "/journey/onboard");
+export const askAgain = (messageId: string) => api<unknown>("POST", `/messages/${messageId}/reflect`);
+export const skipQuestion = (messageId: string) => api<unknown>("POST", `/messages/${messageId}/skip`);
+export const loadFeatures = () => api<{ voice: boolean; email: boolean }>("GET", "/features");
+export const exportData = () => api<Record<string, unknown>>("GET", "/account/export");
+export const deleteAccount = () => api<void>("DELETE", "/account", { confirm: "DELETE" });
+
+/** Sends one recording to be turned into text. The server keeps neither. */
+export async function transcribe(audio: Blob): Promise<string> {
+  const res = await fetch(`${BASE}/transcriptions`, {
+    method: "POST",
+    headers: { "content-type": audio.type || "audio/webm", authorization: `Bearer ${session.get() ?? ""}` },
+    body: audio,
+  });
+  if (!res.ok) throw new ApiError(res.status, {});
+  return ((await res.json()) as { text: string }).text;
+}

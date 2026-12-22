@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyReply } from "fastify";
 import { CHAPTERS } from "@compass/shared";
 import { requireAccount } from "./auth.js";
 import type { Db } from "./db.js";
-import { journeyFor } from "./workspace.js";
+import { journeyFor, loadMessages } from "./workspace.js";
 
 const IDS: string[] = CHAPTERS.map((c) => c.id);
 const versionBody = { type: "object", required: ["expectedVersion"], additionalProperties: false, properties: { expectedVersion: { type: "integer", minimum: 1 } } } as const;
@@ -28,6 +28,20 @@ export function registerChapterRoutes(app: FastifyInstance, db: Db): void {
       })),
     };
   });
+
+  // Open one chapter: revisit a finished one, or preview a later one. Reading changes nothing.
+  app.get<{ Params: { chapter: string } }>(
+    "/chapters/:chapter",
+    { preHandler: auth, schema: { params: { type: "object", required: ["chapter"], properties: { chapter: { type: "string", enum: IDS } } } } },
+    async (req) => {
+      const j = await journeyFor(db, req.accountId!);
+      const { chapter } = req.params;
+      const done = await db.query(`SELECT 1 FROM chapter_confirmations WHERE journey_id = $1 AND chapter = $2`, [j.id, chapter]);
+      const status = done.rows[0] ? "completed" : chapter === j.active_chapter ? "in_progress" : "upcoming";
+      const before = CHAPTERS[IDS.indexOf(chapter) - 1];
+      return { id: chapter, status, after: status === "upcoming" ? (before?.name ?? null) : null, messages: await loadMessages(db, j.id, chapter) };
+    },
+  );
 
   // Explicit completion of the active chapter. Proposed discoveries left open are reported, not forced.
   app.post<{ Params: { chapter: string }; Body: { expectedVersion: number } }>(

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { reviewDiscovery, type Discovery, type Message } from "./api";
+import { askAgain, reviewDiscovery, skipQuestion, type Discovery, type Message } from "./api";
 
 function DiscoveryCard({ d, onChanged, onError }: { d: Discovery; onChanged: () => void; onError: (m: string) => void }) {
   const [editing, setEditing] = useState(false);
@@ -13,7 +13,13 @@ function DiscoveryCard({ d, onChanged, onError }: { d: Discovery; onChanged: () 
     }
     onChanged();
   };
-  if (d.status === "rejected") return <p className="muted">Set aside: you said this wasn't right.</p>;
+  if (d.status === "rejected" && !editing) {
+    return (
+      <p className="muted">
+        Set aside: you said this wasn't right. <button className="link" onClick={() => setEditing(true)}>Change</button>
+      </p>
+    );
+  }
   return (
     <div className={`discovery ${d.status}`}>
       {editing ? (
@@ -34,7 +40,11 @@ function DiscoveryCard({ d, onChanged, onError }: { d: Discovery; onChanged: () 
               <button onClick={() => act("reject")}>Not me</button>
             </div>
           ) : (
-            <p className="muted">{d.status === "confirmed" ? "Kept" : "In your words"}</p>
+            <div className="row">
+              <span className="muted">{d.status === "confirmed" ? "Kept" : "In your words"}</span>
+              <button className="link" onClick={() => setEditing(true)}>Change</button>
+              <button className="link" onClick={() => act("reject")}>Not me any more</button>
+            </div>
           )}
         </>
       )}
@@ -42,20 +52,38 @@ function DiscoveryCard({ d, onChanged, onError }: { d: Discovery; onChanged: () 
   );
 }
 
+function MissingReply({ id, onChanged, onError }: { id: string; onChanged: () => void; onError: (m: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const retry = async () => {
+    setBusy(true);
+    try { await askAgain(id); } catch { onError("Compass could not reply just now. Your answer is saved."); }
+    setBusy(false);
+    onChanged();
+  };
+  return (
+    <p className="muted">
+      {busy ? "Compass is thinking…" : "No reply yet. Your answer is saved."} {!busy && <button className="link" onClick={retry}>Ask for a reply</button>}
+    </p>
+  );
+}
+
 export function Thread({ messages, onChanged, onError }: { messages: Message[]; onChanged: () => void; onError: (m: string) => void }) {
-  if (!messages.length) return <p className="muted">Nothing here yet. Start wherever you like.</p>;
+  if (!messages.length) return null;
   return (
     <ol className="thread" aria-label="Conversation">
-      {messages.map((m) => (
+      {messages.map((m, i) => (
         <li key={m.id}>
           <p className="you">{m.body}</p>
           {m.reflection ? (
             <>
               <p className="compass">{m.reflection.reply}</p>
-              {m.reflection.discoveries.map((d) => <DiscoveryCard key={d.id} d={d} onChanged={onChanged} onError={onError} />)}
+              {m.reflection.discoveries.map((d) => <DiscoveryCard key={`${d.id}:${d.revision}`} d={d} onChanged={onChanged} onError={onError} />)}
+              {i === messages.length - 1 && m.reflection.reply.includes("?") && (m.reflection.skipped
+                ? <p className="muted">Skipped. Carry on with anything you like.</p>
+                : <button className="link" onClick={() => skipQuestion(m.id).then(onChanged).catch(() => onError("Could not skip. Try again."))}>Skip this question</button>)}
             </>
           ) : (
-            <p className="muted">Compass is still thinking about this one.</p>
+            <MissingReply id={m.id} onChanged={onChanged} onError={onError} />
           )}
         </li>
       ))}

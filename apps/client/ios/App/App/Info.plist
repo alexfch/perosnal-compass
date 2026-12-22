@@ -66,5 +66,7 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MyCompass records only when you tap Record, turns it into text and deletes the audio.</string>
 </dict>
 </plist>

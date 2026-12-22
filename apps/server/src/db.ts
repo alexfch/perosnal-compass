@@ -152,6 +152,9 @@ CREATE TABLE IF NOT EXISTS documents (
   created_at     timestamptz NOT NULL DEFAULT now(),
   UNIQUE (job_id, type)
 );
+
+ALTER TABLE journeys ADD COLUMN IF NOT EXISTS onboarded_at timestamptz;
+ALTER TABLE reflections ADD COLUMN IF NOT EXISTS skipped boolean NOT NULL DEFAULT false;
 `;
 
 export async function migrate(db: Db): Promise<void> {

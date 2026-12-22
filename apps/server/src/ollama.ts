@@ -109,6 +109,9 @@ export class OllamaReflectionAdapter implements ReflectionAdapter {
 function buildContext(input: ReflectionInput): string {
   const lines = [`Current chapter: ${CHAPTER_PURPOSE[input.chapter] ?? input.chapter}`];
   if (input.recentAnswers.length) lines.push("Earlier answers from this person, newest first:", ...input.recentAnswers.map((a) => `- ${a.slice(0, 600)}`));
+  if (input.previous?.length) {
+    lines.push("What you already replied, newest first. Do not repeat a question you asked before:", ...input.previous.slice(0, 3).map((t) => `- ${t.reply.slice(0, 400)}${t.skipped ? " (The person chose to skip this. Leave the subject.)" : ""}`));
+  }
   if (input.corrections.length) {
     lines.push(
       "Corrections on record. Do not repeat or build on this wording:",

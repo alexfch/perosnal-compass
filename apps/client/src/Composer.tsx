@@ -1,10 +1,14 @@
 import { useRef, useState } from "react";
 import { sendAnswer } from "./api";
+import { canRecord, Recorder } from "./Recorder";
 import { useDraft } from "./useDraft";
 
-export function Composer({ chapter, initial, onSent, onError }: { chapter: string; initial: { text: string; version: number }; onSent: () => void; onError: (m: string) => void }) {
+export function Composer({ chapter, initial, onSent, onError, voice = false }: { voice?: boolean; chapter: string; initial: { text: string; version: number }; onSent: () => void; onError: (m: string) => void }) {
   const draft = useDraft(chapter, initial);
   const [sending, setSending] = useState(false);
+  // Transcription finishes later, so it appends to whatever the box holds by then.
+  const latest = useRef(draft.text);
+  latest.current = draft.text;
   // One request id per attempt, reused on retry so a double tap or a flaky connection sends one answer.
   const attempt = useRef<{ id: string; text: string } | null>(null);
 
@@ -39,6 +43,7 @@ export function Composer({ chapter, initial, onSent, onError }: { chapter: strin
         </div>
       )}
       <textarea aria-label="Your answer" rows={5} value={draft.text} onChange={(e) => draft.setText(e.target.value)} placeholder="Type here. Nothing is sent until you press Send." />
+      {voice && canRecord() && <Recorder onText={(t) => draft.setText(latest.current.trim() ? `${latest.current.trimEnd()} ${t}` : t)} onError={onError} />}
       <div className="row between">
         <span className="muted" aria-live="polite">{{ saved: "Saved", saving: "Saving…", dirty: "Not saved yet", offline: "Offline, will retry", conflict: "Needs your choice" }[draft.status]}</span>
         <button className="primary" disabled={sending || !draft.text.trim() || draft.status === "conflict"} onClick={send}>{sending ? "Sending…" : "Send"}</button>

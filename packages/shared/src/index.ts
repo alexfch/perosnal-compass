@@ -9,6 +9,16 @@ export const CHAPTERS = [
   { ordinal: 6, id: "personal-compass", name: "Personal Compass" },
 ] as const;
 
+/** Plain-language purpose of each chapter, shown when previewing or revisiting it (BUILD.md §2). */
+export const CHAPTER_ABOUT: Record<(typeof CHAPTERS)[number]["id"], string> = {
+  "reality-map": "Your life today: what gives you energy, what drains it, and what you have to work around.",
+  "personal-dna": "What you value, need, believe and are good at, and where your boundaries are.",
+  "life-vision": "The life you would like, at a time ahead that you choose.",
+  "strategic-choices": "Comparing possible paths, their limits and what you would set aside.",
+  "life-experiments": "What matters this year, what to focus on for 90 days, and optional small actions.",
+  "personal-compass": "Your principles, corrections, open questions and the connections you agree with.",
+};
+
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
 
 export const ARTIFACTS = [

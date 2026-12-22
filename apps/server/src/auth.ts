@@ -91,7 +91,8 @@ export function registerAuthRoutes(app: FastifyInstance, opts: AuthOptions): voi
            VALUES ($1, $2, now() + make_interval(mins => $3))`,
           [sha256(token), account.id, LINK_MINUTES],
         );
-        await mailer.sendSignInLink(email, `${appUrl}?token=${token}`);
+        // Not awaited: a slow or failing mail server must not reveal whether the address is invited.
+        void mailer.sendSignInLink(email, `${appUrl}?token=${token}`).catch((err) => req.log.error({ err: err instanceof Error ? err.message : "mail_failed" }, "sign-in mail failed"));
       }
     }
     return reply.code(202).send({ ok: true });

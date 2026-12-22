@@ -6,6 +6,8 @@ import { registerChapterRoutes } from "./chapters.js";
 import { registerDocumentRoutes } from "./documents.js";
 import { FixtureDocumentGenerator, type DocumentGenerator } from "./generator.js";
 import { registerReviewRoutes } from "./reviews.js";
+import { registerAccountRoutes } from "./account.js";
+import { registerVoiceRoutes, type TranscriptionAdapter } from "./voice.js";
 import { registerConversationRoutes } from "./conversation.js";
 import { FixtureReflectionAdapter, type ReflectionAdapter } from "./reflection.js";
 import { registerWorkspaceRoutes } from "./workspace.js";
@@ -19,6 +21,10 @@ export interface AppDeps {
   reflection?: ReflectionAdapter;
   /** Defaults to the fixture generator until a model is chosen. */
   documents?: DocumentGenerator;
+  /** Speech to text. Without it, voice is off and the client offers typing only. */
+  transcription?: TranscriptionAdapter;
+  /** True when sign-in links are really emailed. */
+  emailDelivery?: boolean;
 }
 
 export function buildApp(deps?: AppDeps): FastifyInstance {
@@ -34,7 +40,7 @@ export function buildApp(deps?: AppDeps): FastifyInstance {
     reply.header("access-control-allow-origin", origin).header("vary", "Origin");
     if (req.method === "OPTIONS") {
       return reply
-        .header("access-control-allow-methods", "GET,POST,PUT,OPTIONS")
+        .header("access-control-allow-methods", "GET,POST,PUT,DELETE,OPTIONS")
         .header("access-control-allow-headers", "authorization,content-type")
         .header("access-control-max-age", "600")
         .code(204)
@@ -50,6 +56,9 @@ export function buildApp(deps?: AppDeps): FastifyInstance {
 
   if (deps) {
     registerAuthRoutes(app, deps);
+    app.get("/features", async () => ({ voice: !!deps.transcription, email: !!deps.emailDelivery }));
+    registerAccountRoutes(app, deps.db);
+    registerVoiceRoutes(app, deps.db, deps.transcription);
     const adapter = deps.reflection ?? new FixtureReflectionAdapter();
     registerWorkspaceRoutes(app, deps.db, adapter);
     registerConversationRoutes(app, deps.db);

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { requestLink, reviewerSignIn, session } from "./api";
+import { useEffect, useState } from "react";
+import { loadFeatures, requestLink, reviewerSignIn, session, verifyLink } from "./api";
 
 export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   const [email, setEmail] = useState("");
@@ -8,6 +8,22 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   const [reviewer, setReviewer] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [email_on, setEmailOn] = useState(true);
+  const [pasted, setPasted] = useState("");
+  useEffect(() => { loadFeatures().then((f) => setEmailOn(f.email)).catch(() => undefined); }, []);
+
+  // The phone apps cannot be opened by an emailed link yet, so the link can be pasted here.
+  async function usePasted(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    const token = pasted.trim().split("token=").pop()!.split("&")[0]!;
+    try {
+      session.set((await verifyLink(token)).sessionToken);
+      onSignedIn();
+    } catch {
+      setError("That sign-in link has expired or was already used. Request a new one.");
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -31,8 +47,20 @@ export function SignIn({ onSignedIn }: { onSignedIn: () => void }) {
   if (sent) {
     return (
       <main className="shell card-page">
-        <h1>Check your email</h1>
-        <p>If {email} is invited, a sign-in link is on its way. It works once and expires in 15 minutes.</p>
+        <h1>{email_on ? "Check your email" : "Get your link"}</h1>
+        {email_on ? (
+          <p>If {email} is invited, a sign-in link is on its way. It works once and expires in 15 minutes.</p>
+        ) : (
+          <p>This test server does not send email. If {email} is invited, the sign-in link is printed in the server's terminal. It works once and expires in 15 minutes.</p>
+        )}
+        <form onSubmit={usePasted}>
+          <label>
+            Or paste the link here
+            <input value={pasted} autoCapitalize="off" autoCorrect="off" onChange={(e) => setPasted(e.target.value)} />
+          </label>
+          <button disabled={!pasted.trim()}>Sign in with this link</button>
+        </form>
+        {error && <p role="alert" className="error">{error}</p>}
         <button className="link" onClick={() => setSent(false)}>Use a different address</button>
       </main>
     );
