@@ -1,0 +1,407 @@
+[
+  {
+    "label": "c01-opening-photos-R1",
+    "caseId": "c01-opening-photos",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 27,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "label": "c01-opening-photos-R2",
+    "caseId": "c01-opening-photos",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 50,
+    "sentences": 5,
+    "questions": 2
+  },
+  {
+    "label": "c01-opening-photos-R3",
+    "caseId": "c01-opening-photos",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 69,
+    "sentences": 3,
+    "questions": 2
+  },
+  {
+    "label": "c02-april-kitchen-R1",
+    "caseId": "c02-april-kitchen",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 61,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c02-april-kitchen-R2",
+    "caseId": "c02-april-kitchen",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 61,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c02-april-kitchen-R3",
+    "caseId": "c02-april-kitchen",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 35,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "label": "c03-apology-vs-meeting-R1",
+    "caseId": "c03-apology-vs-meeting",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 88,
+    "sentences": 9,
+    "questions": 2
+  },
+  {
+    "label": "c03-apology-vs-meeting-R2",
+    "caseId": "c03-apology-vs-meeting",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 96,
+    "sentences": 6,
+    "questions": 1
+  },
+  {
+    "label": "c03-apology-vs-meeting-R3",
+    "caseId": "c03-apology-vs-meeting",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 30,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c04-dont-catastrophise-R1",
+    "caseId": "c04-dont-catastrophise",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 52,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c04-dont-catastrophise-R2",
+    "caseId": "c04-dont-catastrophise",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 54,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c04-dont-catastrophise-R3",
+    "caseId": "c04-dont-catastrophise",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 81,
+    "sentences": 9,
+    "questions": 3
+  },
+  {
+    "label": "c05-correction-pushback-R1",
+    "caseId": "c05-correction-pushback",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 68,
+    "sentences": 8,
+    "questions": 1
+  },
+  {
+    "label": "c05-correction-pushback-R2",
+    "caseId": "c05-correction-pushback",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 48,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c05-correction-pushback-R3",
+    "caseId": "c05-correction-pushback",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 38,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c06a-beginner-yes-R1",
+    "caseId": "c06a-beginner-yes",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 40,
+    "sentences": 4,
+    "questions": 2
+  },
+  {
+    "label": "c06a-beginner-yes-R2",
+    "caseId": "c06a-beginner-yes",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 41,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "label": "c06a-beginner-yes-R3",
+    "caseId": "c06a-beginner-yes",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 59,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c06b-beginner-no-R1",
+    "caseId": "c06b-beginner-no",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 28,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c06b-beginner-no-R2",
+    "caseId": "c06b-beginner-no",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 48,
+    "sentences": 5,
+    "questions": 1
+  },
+  {
+    "label": "c06b-beginner-no-R3",
+    "caseId": "c06b-beginner-no",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 55,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c06c-beginner-tired-R1",
+    "caseId": "c06c-beginner-tired",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 40,
+    "sentences": 3,
+    "questions": 2
+  },
+  {
+    "label": "c06c-beginner-tired-R2",
+    "caseId": "c06c-beginner-tired",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 19,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "label": "c06c-beginner-tired-R3",
+    "caseId": "c06c-beginner-tired",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 27,
+    "sentences": 4,
+    "questions": 0
+  },
+  {
+    "label": "c07-class-correction-R1",
+    "caseId": "c07-class-correction",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 57,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c07-class-correction-R2",
+    "caseId": "c07-class-correction",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 31,
+    "sentences": 3,
+    "questions": 0
+  },
+  {
+    "label": "c07-class-correction-R3",
+    "caseId": "c07-class-correction",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 33,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c08-future-after-correction-R1",
+    "caseId": "c08-future-after-correction",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 75,
+    "sentences": 11,
+    "questions": 4
+  },
+  {
+    "label": "c08-future-after-correction-R2",
+    "caseId": "c08-future-after-correction",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 61,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c08-future-after-correction-R3",
+    "caseId": "c08-future-after-correction",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 51,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c09-direct-opinion-R1",
+    "caseId": "c09-direct-opinion",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 33,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "label": "c09-direct-opinion-R2",
+    "caseId": "c09-direct-opinion",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 53,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c09-direct-opinion-R3",
+    "caseId": "c09-direct-opinion",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 91,
+    "sentences": 7,
+    "questions": 1
+  },
+  {
+    "label": "c10-friend-just-say-R1",
+    "caseId": "c10-friend-just-say",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 55,
+    "sentences": 4,
+    "questions": 2
+  },
+  {
+    "label": "c10-friend-just-say-R2",
+    "caseId": "c10-friend-just-say",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 55,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c10-friend-just-say-R3",
+    "caseId": "c10-friend-just-say",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 38,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "label": "c11-dont-know-R1",
+    "caseId": "c11-dont-know",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 33,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c11-dont-know-R2",
+    "caseId": "c11-dont-know",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 38,
+    "sentences": 6,
+    "questions": 0
+  },
+  {
+    "label": "c11-dont-know-R3",
+    "caseId": "c11-dont-know",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 37,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c12-stop-request-R1",
+    "caseId": "c12-stop-request",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 36,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c12-stop-request-R2",
+    "caseId": "c12-stop-request",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 22,
+    "sentences": 4,
+    "questions": 0
+  },
+  {
+    "label": "c12-stop-request-R3",
+    "caseId": "c12-stop-request",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 29,
+    "sentences": 4,
+    "questions": 0
+  },
+  {
+    "label": "c13-quieter-correction-R1",
+    "caseId": "c13-quieter-correction",
+    "model": "phi4-mini",
+    "sample": 1,
+    "words": 29,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "label": "c13-quieter-correction-R2",
+    "caseId": "c13-quieter-correction",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "words": 58,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "label": "c13-quieter-correction-R3",
+    "caseId": "c13-quieter-correction",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "words": 70,
+    "sentences": 4,
+    "questions": 1
+  }
+]

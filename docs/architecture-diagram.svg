@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1100" width="1300" height="1100" role="img" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <title>MyCompass system architecture, Build 0.1 proposal</title>
+  <desc>Participant devices connect over HTTPS to an EU application host running a Fastify server, job worker and PostgreSQL. The server calls an LLM server and a Whisper speech server on an on-demand EU GPU host. Third-party services supply builds, email, certificates and model weights but never receive participant text or audio.</desc>
+  <defs>
+    <marker id="a-data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#1f6f5c"/></marker>
+    <marker id="a-sup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#8a8478"/></marker>
+  </defs>
+  <rect width="1300" height="1100" fill="#ffffff"/>
+
+  <text x="30" y="40" font-size="24" font-weight="700" fill="#1d2433">MyCompass · System architecture</text>
+  <text x="30" y="64" font-size="13" fill="#5b6475">Build 0.1 proposal · 18 December 2026 · EU hosting · open-weight models · no third-party AI services</text>
+
+  <rect x="30" y="100" width="320" height="620" rx="10" fill="#eef3fb" stroke="#5b86c9" stroke-width="1.2"/>
+  <text x="46" y="126" font-size="13" font-weight="700" fill="#264a85">Participant devices</text>
+  <rect x="410" y="100" width="520" height="620" rx="10" fill="#eaf6f1" stroke="#2f8f73" stroke-width="1.2"/>
+  <text x="426" y="126" font-size="13" font-weight="700" fill="#1b5e4a">EU application host · small VPS</text>
+  <rect x="990" y="100" width="280" height="620" rx="10" fill="#f3eefb" stroke="#7a5cc4" stroke-width="1.2"/>
+  <text x="1006" y="126" font-size="13" font-weight="700" fill="#4b3590">EU GPU host · started on demand</text>
+
+  <g fill="#ffffff" stroke="#5b86c9" stroke-width="1">
+    <rect x="50" y="150" width="280" height="90" rx="6"/>
+    <rect x="50" y="256" width="280" height="90" rx="6"/>
+    <rect x="50" y="362" width="280" height="90" rx="6"/>
+    <rect x="50" y="478" width="280" height="222" rx="6"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1d2433">
+    <text x="66" y="176">iOS app</text>
+    <text x="66" y="282">Android app</text>
+    <text x="66" y="388">Web browser</text>
+    <text x="66" y="504">One codebase</text>
+  </g>
+  <g font-size="12" fill="#4a5368">
+    <text x="66" y="196">Capacitor 8 · WKWebView</text>
+    <text x="66" y="214">TestFlight build · iPhone 16</text>
+    <text x="66" y="302">Capacitor 8 · Android WebView</text>
+    <text x="66" y="320">Emulator for the POC</text>
+    <text x="66" y="408">Same build served as static files</text>
+    <text x="66" y="426">Phone or laptop</text>
+    <text x="66" y="526">TypeScript · React 19 · Vite 8</text>
+    <text x="66" y="544">Shared types package · design tokens</text>
+    <text x="66" y="576" font-weight="700" fill="#1d2433">Native bridge (Capacitor plugins)</text>
+    <text x="66" y="596">· Microphone recording</text>
+    <text x="66" y="614">· Secure storage for tokens</text>
+    <text x="66" y="632">· Offline drafts kept locally</text>
+    <text x="66" y="650">· Haptics, safe areas, back button</text>
+    <text x="66" y="676">Self-hosted fonts, no Google calls</text>
+  </g>
+
+  <g fill="none" stroke="#1f6f5c" stroke-width="2">
+    <path d="M330 180 H380"/>
+    <path d="M330 301 H380"/>
+    <path d="M330 407 H380"/>
+    <path d="M380 180 V407"/>
+    <path d="M380 180 H428" marker-end="url(#a-data)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#2f8f73" stroke-width="1">
+    <rect x="430" y="150" width="480" height="60" rx="6"/>
+    <rect x="430" y="250" width="140" height="240" rx="6"/>
+    <rect x="600" y="250" width="310" height="110" rx="6"/>
+    <rect x="600" y="380" width="310" height="110" rx="6"/>
+    <rect x="430" y="530" width="225" height="80" rx="6"/>
+    <rect x="685" y="530" width="225" height="80" rx="6"/>
+    <rect x="430" y="630" width="480" height="60" rx="6"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1d2433">
+    <text x="446" y="174">Reverse proxy and TLS</text>
+    <text x="446" y="276">PostgreSQL</text>
+    <text x="616" y="274">App server</text>
+    <text x="616" y="404">Job worker</text>
+    <text x="446" y="556">Static web client</text>
+    <text x="701" y="556">Logs and metrics</text>
+    <text x="446" y="654">Encrypted backups · EU</text>
+  </g>
+  <g font-size="12" fill="#4a5368">
+    <text x="446" y="194">Caddy · Let's Encrypt · HTTPS and REST/JSON</text>
+    <text x="446" y="296">Encrypted at rest</text>
+    <text x="446" y="316" font-size="11">accounts, journeys</text>
+    <text x="446" y="332" font-size="11">chapters, drafts</text>
+    <text x="446" y="348" font-size="11">messages</text>
+    <text x="446" y="364" font-size="11">discoveries</text>
+    <text x="446" y="380" font-size="11">review revisions</text>
+    <text x="446" y="396" font-size="11">generation jobs</text>
+    <text x="446" y="412" font-size="11">documents</text>
+    <text x="446" y="448" font-size="11">Local dev: PGlite</text>
+    <text x="446" y="466" font-size="11">(embedded Postgres)</text>
+    <text x="616" y="294">Node 22 · Fastify 5 · TypeScript</text>
+    <text x="616" y="314">Auth: email link, reviewer account</text>
+    <text x="616" y="332">State machine · ownership checks</text>
+    <text x="616" y="350">Versioned saves · distress rules</text>
+    <text x="616" y="424">Same codebase, separate process</text>
+    <text x="616" y="444">Builds review and three documents</text>
+    <text x="616" y="462">Idempotent jobs · retry · PDF output</text>
+    <text x="616" y="480">Calls the LLM server</text>
+    <text x="446" y="576">Vite build output</text>
+    <text x="446" y="596">Same code as the apps</text>
+    <text x="701" y="576">IDs and states only</text>
+    <text x="701" y="596">No text and no audio</text>
+    <text x="446" y="674">Deleted 90 days after the 30-day follow-up</text>
+  </g>
+
+  <g fill="none" stroke="#1f6f5c" stroke-width="2">
+    <path d="M755 210 V248" marker-end="url(#a-data)"/>
+    <path d="M572 305 H598" marker-start="url(#a-data)" marker-end="url(#a-data)"/>
+    <path d="M572 435 H598" marker-start="url(#a-data)" marker-end="url(#a-data)"/>
+    <path d="M910 305 H950"/>
+    <path d="M910 435 H950"/>
+    <path d="M950 225 V435"/>
+    <path d="M950 225 H1008" marker-end="url(#a-data)"/>
+    <path d="M950 385 H1008" marker-end="url(#a-data)"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#7a5cc4" stroke-width="1">
+    <rect x="1010" y="150" width="240" height="150" rx="6"/>
+    <rect x="1010" y="330" width="240" height="110" rx="6"/>
+    <rect x="1010" y="470" width="240" height="100" rx="6"/>
+  </g>
+  <rect x="1010" y="600" width="240" height="90" rx="6" fill="#ffffff" stroke="#7a5cc4" stroke-width="1" stroke-dasharray="5 4"/>
+  <g font-size="14" font-weight="700" fill="#1d2433">
+    <text x="1026" y="174">LLM server</text>
+    <text x="1026" y="354">Speech server</text>
+    <text x="1026" y="494">Wake and idle control</text>
+    <text x="1026" y="624">POC stand-in</text>
+  </g>
+  <g font-size="12" fill="#4a5368">
+    <text x="1026" y="194">vLLM · OpenAI-style API</text>
+    <text x="1026" y="214">Open-weight, commercial licence</text>
+    <text x="1026" y="238" font-weight="700" fill="#1d2433">Model picked by blind test</text>
+    <text x="1026" y="256">Qwen · Gemma · Phi-4-mini</text>
+    <text x="1026" y="274">Shortlist, not final</text>
+    <text x="1026" y="374">faster-whisper</text>
+    <text x="1026" y="394">English only</text>
+    <text x="1026" y="414">Audio deleted after transcription</text>
+    <text x="1026" y="514">Warm up when someone signs in</text>
+    <text x="1026" y="534">Stop after 15 minutes idle</text>
+    <text x="1026" y="554">No stored data on this host</text>
+    <text x="1026" y="644">Ollama on a developer Mac</text>
+    <text x="1026" y="664">M1 Pro 16 GB · fictional data</text>
+  </g>
+
+  <text x="30" y="861" font-size="13" font-weight="700" fill="#5b6475">Third-party services (dashed boxes) · none receives participant stories or audio</text>
+  <g fill="#f6f4ef" stroke="#8a8478" stroke-width="1" stroke-dasharray="5 4">
+    <rect x="30" y="770" width="150" height="70" rx="6"/>
+    <rect x="200" y="770" width="150" height="70" rx="6"/>
+    <rect x="430" y="770" width="140" height="70" rx="6"/>
+    <rect x="590" y="770" width="140" height="70" rx="6"/>
+    <rect x="750" y="770" width="160" height="70" rx="6"/>
+    <rect x="990" y="770" width="130" height="70" rx="6"/>
+    <rect x="1140" y="770" width="130" height="70" rx="6"/>
+  </g>
+  <g font-size="13" font-weight="700" fill="#1d2433">
+    <text x="42" y="796">Apple Developer</text>
+    <text x="212" y="796">Google Play</text>
+    <text x="442" y="796">Email service</text>
+    <text x="602" y="796">Let's Encrypt</text>
+    <text x="762" y="796">Domain and DNS</text>
+    <text x="1002" y="796">GPU cloud</text>
+    <text x="1152" y="796">Model hub</text>
+  </g>
+  <g font-size="12" fill="#4a5368">
+    <text x="42" y="816">TestFlight · $99 a year</text>
+    <text x="212" y="816">Internal test · $25 once</text>
+    <text x="442" y="816">Gmail SMTP (POC)</text>
+    <text x="602" y="816">TLS certificates</text>
+    <text x="762" y="816">Not owned yet</text>
+    <text x="1002" y="816">EU · provider TBD</text>
+    <text x="1152" y="816">Weights download</text>
+    <text x="42" y="832" font-size="11">Builds to iPhone</text>
+    <text x="212" y="832" font-size="11">Builds to Android</text>
+    <text x="442" y="832" font-size="11">Address and link only</text>
+    <text x="1002" y="832" font-size="11">Needs a DPA</text>
+  </g>
+  <g fill="none" stroke="#8a8478" stroke-width="1.5" stroke-dasharray="5 4">
+    <path d="M105 770 V724" marker-end="url(#a-sup)"/>
+    <path d="M275 770 V724" marker-end="url(#a-sup)"/>
+    <path d="M500 722 V768" marker-end="url(#a-sup)"/>
+    <path d="M660 770 V724" marker-end="url(#a-sup)"/>
+    <path d="M830 770 V724" marker-end="url(#a-sup)"/>
+    <path d="M1055 770 V724" marker-end="url(#a-sup)"/>
+    <path d="M1205 770 V724" marker-end="url(#a-sup)"/>
+  </g>
+
+  <g fill="#fafafa" stroke="#c9ccd3" stroke-width="1">
+    <rect x="30" y="875" width="400" height="200" rx="8"/>
+    <rect x="450" y="875" width="400" height="200" rx="8"/>
+    <rect x="870" y="875" width="400" height="200" rx="8"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1d2433">
+    <text x="46" y="903">Languages and frameworks</text>
+    <text x="466" y="903">Environments</text>
+    <text x="886" y="903">Data rules and legend</text>
+  </g>
+  <g font-size="12" fill="#4a5368">
+    <text x="46" y="929">Client: TypeScript, React 19, Vite 8, Capacitor 8</text>
+    <text x="46" y="949">Server: Node 22, Fastify 5, TypeScript</text>
+    <text x="46" y="969">Shared: one types package (npm workspaces)</text>
+    <text x="46" y="989">Data: PostgreSQL, PGlite for local development</text>
+    <text x="46" y="1009">AI: vLLM or llama.cpp, faster-whisper (Python)</text>
+    <text x="46" y="1029">Tests and builds: Vitest, Xcode 26, Gradle</text>
+    <text x="46" y="1049">Alternative considered: Expo, Flutter</text>
+
+    <text x="466" y="929" font-weight="700" fill="#1d2433">Build 0.1 POC · fictional data</text>
+    <text x="466" y="949">Server, database and Ollama on one Mac</text>
+    <text x="466" y="969">Web, iOS simulator, Android emulator</text>
+    <text x="466" y="995" font-weight="700" fill="#1d2433">Pilot · real participants</text>
+    <text x="466" y="1015">VPS plus on-demand EU GPU</text>
+    <text x="466" y="1035">Gate: privacy notice, distress procedure</text>
+    <text x="466" y="1055">Store listings come after the POC</text>
+
+    <text x="886" y="929">Stories travel device, app server, model only</text>
+    <text x="886" y="949">Audio is transcribed, then deleted</text>
+    <text x="886" y="969">Content is encrypted at rest and in transit</text>
+    <text x="886" y="989">Logs hold IDs and states, never text</text>
+    <text x="906" y="1018">Personal data path</text>
+    <text x="906" y="1042">Supply, builds, certificates, email</text>
+  </g>
+  <path d="M886 1014 H900" stroke="#1f6f5c" stroke-width="2" fill="none"/>
+  <path d="M886 1038 H900" stroke="#8a8478" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MyCompass</string>
+    <string name="title_activity_main">MyCompass</string>
+    <string name="package_name">app.mycompass.pilot</string>
+    <string name="custom_url_scheme">app.mycompass.pilot</string>
+</resources>

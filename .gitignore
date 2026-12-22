@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+.DS_Store
+*.log
+.data/
+apps/client/ios/App/Pods/
+apps/client/android/.gradle/
+apps/client/android/app/build/

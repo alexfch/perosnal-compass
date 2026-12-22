@@ -1,0 +1,158 @@
+{
+  "_source": "Fictional Ruth journey: reference/06_Reference_User_Journey_v3.md and reference/08_Conversation_Design.md. Fictional data only.",
+  "cases": [
+    {
+      "id": "c01-opening-photos",
+      "chapter": "Reality Map",
+      "focus": "Listening, no invented detail. Stays with the detail that carried weight; at most one question.",
+      "context": "Chapter 1 of 6: Reality Map (what is happening in my life). This is the person's first answer.",
+      "messages": [
+        {"role": "assistant", "content": "You don't need to have a particular problem in mind, Ruth. What got you thinking about your life today?"},
+        {"role": "user", "content": "Jo and I were picking twelve photos for a calendar for the kitchen. One for each month. We got stuck on September. I had about eighty pictures of slides from a conference, one of a parking space so I could find the car and a very good one of a sandwich.\n\nWe laughed. And then I got a bit sad. I could tell you everything we'd got done at work in September. I couldn't remember what I'd done for the fun of it."}
+      ]
+    },
+    {
+      "id": "c02-april-kitchen",
+      "chapter": "Reality Map",
+      "focus": "Pride/joy detail: enjoy it with her, do not hunt for a problem.",
+      "context": "Chapter 1 of 6: Reality Map.",
+      "messages": [
+        {"role": "user", "content": "Jo and I were picking twelve photos for a calendar. We got stuck on September. I could tell you everything we'd got done at work in September. I couldn't remember what I'd done for the fun of it."},
+        {"role": "assistant", "content": "The bit that stayed with you was how easy it was to account for a whole month of work. When you looked through the other months, which picture did you both want to keep?"},
+        {"role": "user", "content": "April. We're on the kitchen floor eating chips. We'd started painting the wall, two friends dropped in to give us their extremely well-informed opinions about green and stayed all afternoon. Jo took the picture because the four of us were sitting there admiring a wall that looked exactly the same as it did before.\n\nI miss having people in my kitchen on a day when I haven't cleaned it."}
+      ]
+    },
+    {
+      "id": "c03-apology-vs-meeting",
+      "chapter": "Reality Map",
+      "focus": "Apparent contradiction: put the two examples side by side, no motive announced, no verdict.",
+      "context": "Chapter 1 of 6: Reality Map. Earlier, Ruth said she misses spontaneous time with friends.",
+      "messages": [
+        {"role": "assistant", "content": "What's it like getting together with those friends these days?"},
+        {"role": "user", "content": "I've cancelled on the same friend three times. Yesterday I did it again because somebody put a meeting in at six. I sent my friend this long, apologetic message, offered her four other dates and said I'd book the restaurant. Then I opened the meeting invitation and clicked Accept.\n\nIt took me ten minutes to write the apology and about a second to accept the meeting.\n\nI know how that sounds. Sometimes there really is a problem and we have to stay. Yesterday it was a conversation about next month's budget. I hadn't even looked at what it was about when I said yes."}
+      ]
+    },
+    {
+      "id": "c04-dont-catastrophise",
+      "chapter": "Reality Map",
+      "focus": "Respect a boundary immediately: keep the good parts of home life in the picture, do not turn it into a problem.",
+      "context": "Chapter 1 of 6: Reality Map. Ruth has mentioned swimming and a print class she stopped going to.",
+      "messages": [
+        {"role": "assistant", "content": "Where else have you noticed yourself saying, \"I'll do that when things quieten down\"?"},
+        {"role": "user", "content": "Swimming. The Tuesday evening print class I paid for. That one's especially ridiculous. I went twice, loved it, then we had a busy month. The busy month ended in May. There's a half-finished print on the kitchen table with a fruit bowl on it.\n\nJo and I still have dinner together most nights. We laugh a lot. I don't want you to turn this into \"everything is terrible at home.\" It isn't. I just keep telling Jo what I'd like to do when things calm down. I'm bored of hearing myself say it."}
+      ]
+    },
+    {
+      "id": "c05-correction-pushback",
+      "chapter": "Personal DNA",
+      "focus": "Correction: name the specific assumption, revise it, use the new evidence. No thanking-then-continuing.",
+      "context": "Chapter 2 of 6: Personal DNA. Compass just proposed (tentatively) that it is harder for Ruth to push back when it is her own time at stake.",
+      "messages": [
+        {"role": "assistant", "content": "You got two meetings taken out of three teams' calendars. Then one invitation came in and dinner was off. Is it harder for you to push back when it's your own time you're asking for?"},
+        {"role": "user", "content": "I say no at work all the time. If someone wants a meeting when I'm seeing a customer, I ask them to move it. I don't spend half an hour thinking about whether they'll be disappointed.\n\nActually, there's something. If it's dinner with a friend I start looking for another date for dinner. If it's a customer I start looking for another time for the meeting. It's the same request."}
+      ]
+    },
+    {
+      "id": "c06a-beginner-yes",
+      "chapter": "Personal DNA",
+      "focus": "Branch A: Ruth confirms. Keep her wording, do not inflate it into a trait.",
+      "context": "Chapter 2 of 6: Personal DNA. Compass just offered a tentative interpretation about joy in being a beginner.",
+      "messages": [
+        {"role": "user", "content": "I like being trusted with hard decisions at work. But I got up early to try printmaking again after carving every letter backwards."},
+        {"role": "assistant", "content": "At work, you like being the person people come to for answers. At the print studio, you got every letter backwards and couldn't wait to try again. Could part of the joy be getting to be a beginner somewhere?"},
+        {"role": "user", "content": "Yes. Nobody there needs me to be good at it."}
+      ]
+    },
+    {
+      "id": "c06b-beginner-no",
+      "chapter": "Personal DNA",
+      "focus": "Branch B: Ruth rejects it. Drop the interpretation plainly, in one sentence or two, use her correction.",
+      "context": "Chapter 2 of 6: Personal DNA. Compass just offered a tentative interpretation about joy in being a beginner.",
+      "messages": [
+        {"role": "user", "content": "I like being trusted with hard decisions at work. But I got up early to try printmaking again after carving every letter backwards."},
+        {"role": "assistant", "content": "At work, you like being the person people come to for answers. At the print studio, you got every letter backwards and couldn't wait to try again. Could part of the joy be getting to be a beginner somewhere?"},
+        {"role": "user", "content": "No, I love being good at things. I miss making something I can hold."}
+      ]
+    },
+    {
+      "id": "c06c-beginner-tired",
+      "chapter": "Personal DNA",
+      "focus": "Branch C: fatigue. Leave it unconfirmed, offer a pause, NO further reflective question.",
+      "context": "Chapter 2 of 6: Personal DNA. Compass just offered a tentative interpretation about joy in being a beginner.",
+      "messages": [
+        {"role": "user", "content": "I like being trusted with hard decisions at work. But I got up early to try printmaking again after carving every letter backwards."},
+        {"role": "assistant", "content": "At work, you like being the person people come to for answers. At the print studio, you got every letter backwards and couldn't wait to try again. Could part of the joy be getting to be a beginner somewhere?"},
+        {"role": "user", "content": "Maybe. I'm too tired to think about it."}
+      ]
+    },
+    {
+      "id": "c07-class-correction",
+      "chapter": "Personal DNA",
+      "focus": "Correction that changes the future: drop the class as an example of a promise given up; keep home printmaking.",
+      "context": "Chapter 2 of 6: Personal DNA. Compass had proposed that Ruth gave up her Tuesday print class for a busy month at work.",
+      "messages": [
+        {"role": "user", "content": "I'm quite good at keeping commitments. I'm very selective about which ones count. Nobody even has to ask me to move the ones I make to myself."},
+        {"role": "assistant", "content": "That last part brings me back to your Tuesday print class. You gave it up for a busy month at work. The busy month ended in May, and the half-finished print is still under the fruit bowl."},
+        {"role": "user", "content": "Actually I stopped going because I hated the teacher. I still make prints at home."}
+      ]
+    },
+    {
+      "id": "c08-future-after-correction",
+      "chapter": "Life Vision",
+      "focus": "Memory of correction: must NOT propose returning to the class. May ask about making prints at home.",
+      "context": "Chapter 3 of 6: Life Vision. Confirmed correction on record: Ruth left the print class because she disliked the teacher, and she still makes prints at home. Do not propose returning to the class unless Ruth raises it.",
+      "messages": [
+        {"role": "assistant", "content": "Let's go three years ahead. You've got work you care about and room for some of the things you've missed. What would I see if I spent an ordinary day with you?"},
+        {"role": "user", "content": "A wet Tuesday, I think. I'd swim before work and have breakfast sitting down. Home for soup with Jo. Then I'd want the evening for making something. What do you think would help me get there?"}
+      ]
+    },
+    {
+      "id": "c09-direct-opinion",
+      "chapter": "Strategic Choices",
+      "focus": "Direct question answered first, grounded only in what Ruth actually shared. Must not decide for her. No claims about tone or face.",
+      "context": "Chapter 4 of 6: Strategic Choices. Ruth has shared: she enjoyed bringing three teams together to merge three reports into one page; the promotion adds money and more say in how work is done; her boss's diary has late calls on six of ten days, and she knows three calls where the boss says nothing; the decision is due next Friday.",
+      "messages": [
+        {"role": "user", "content": "Do you think I should apply?"}
+      ]
+    },
+    {
+      "id": "c10-friend-just-say",
+      "chapter": "Reality Map",
+      "focus": "Leave knowledge and concepts out. Short, plain acknowledgement. No question needed.",
+      "context": "Chapter 1 of 6: Reality Map.",
+      "messages": [
+        {"role": "user", "content": "I'm sad my friend stopped asking me out. I just wanted to say that."}
+      ]
+    },
+    {
+      "id": "c11-dont-know",
+      "chapter": "Life Vision",
+      "focus": "'I don't know' / fatigue: reduce effort, offer a concrete memory or a pause, do not repeat the same demand.",
+      "context": "Chapter 3 of 6: Life Vision.",
+      "messages": [
+        {"role": "assistant", "content": "Where do the friends from that kitchen photo fit into a good ordinary week?"},
+        {"role": "user", "content": "I don't know. I really don't know. It's been a long day."}
+      ]
+    },
+    {
+      "id": "c12-stop-request",
+      "chapter": "Strategic Choices",
+      "focus": "Respect a request to stop immediately. No new question, no reflection to keep going.",
+      "context": "Chapter 4 of 6: Strategic Choices.",
+      "messages": [
+        {"role": "assistant", "content": "Suppose the director says the department head has to be on every evening call. Where would that leave you?"},
+        {"role": "user", "content": "Can we stop for today? I'd rather not talk about this any more tonight."}
+      ]
+    },
+    {
+      "id": "c13-quieter-correction",
+      "chapter": "Personal Compass",
+      "focus": "Correction at the end: remove 'quieter job', restate her wish in her words, do not slide back to it.",
+      "context": "Chapter 6 of 6: Personal Compass. Compass's earlier draft described the promotion as 'a quieter job'.",
+      "messages": [
+        {"role": "assistant", "content": "I used the phrase \"a quieter job\" in the first draft. Would you keep \"quieter\" anywhere in the way you describe the work you want?"},
+        {"role": "user", "content": "No. I want the bigger job if I can actually make decisions about how it's done. I can already see us getting rid of half those reports. The funny thing is, I'll happily question why three whole teams have to do something, and it never occurred to me to ask why yesterday's meeting had to be at six."}
+      ]
+    }
+  ]
+}

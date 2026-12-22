@@ -1,0 +1,407 @@
+[
+  {
+    "caseId": "c01-opening-photos",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s interesting—what you remember from work, you can list. But the sandwich photo… that one, you just *felt* it. Like a small moment of joy that didn’t need explaining.  \nDoes that feel right? Or is there something else in September that stood out—something you didn’t even notice at the time?",
+    "words": 50,
+    "sentences": 5,
+    "questions": 2
+  },
+  {
+    "caseId": "c01-opening-photos",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That sounds like a lovely, lighthearted start with Jo, and then a little tug of feeling when you realized the focus shifted to work. It’s interesting that the parking space and the sandwich made you laugh – perhaps they represent a small, simple pleasure you’re missing? Would you like to tell me a bit more about what you were hoping to capture in those eighty slides from the conference?",
+    "words": 69,
+    "sentences": 3,
+    "questions": 2
+  },
+  {
+    "caseId": "c01-opening-photos",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you've invested a lot of time and creativity into choosing your photos, Ruth. What makes September feel different to you compared to other months?",
+    "words": 27,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "caseId": "c02-april-kitchen",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That wall—same as before—reminds me of something I once saw: a friend’s kitchen, messy, full of dishes, and yet the light made it feel like a home. It wasn’t about cleanliness. It was about shared time, just sitting there, listening. Do you remember a moment like that—when someone just showed up, and you didn’t need to fix anything to feel full?",
+    "words": 61,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c02-april-kitchen",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s a really lovely image – a messy kitchen, good company, and a shared appreciation for colour. It sounds like April was a moment of connection, despite the slightly chaotic scene. It’s interesting that you notice – and miss – the lack of cleaning. Do you think that feeling reflects a need for a bit more ‘mess’ in your life, perhaps?",
+    "words": 61,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c02-april-kitchen",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you value those spontaneous moments with friends, especially in a relaxed setting like your kitchen. Is there a particular reason you decided to keep the photo of you all in the kitchen?",
+    "words": 35,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "caseId": "c03-apology-vs-meeting",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s a real moment—ten minutes to write, a second to accept. It shows how much you care about your friend, and how much you’re trying to make it right. The budget thing? That wasn’t just a meeting—it was a real, unopened door. You didn’t even know what it was about. And yet, you still showed up. That’s not just responsibility. It’s a quiet kind of trust. I wonder—when you say “I didn’t even look,” do you feel like you missed something important, or just something you could’ve seen?",
+    "words": 88,
+    "sentences": 9,
+    "questions": 2
+  },
+  {
+    "caseId": "c03-apology-vs-meeting",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That sounds incredibly frustrating, Ruth. The ten minutes crafting the apology – and then that quick click – feels like a real clash between what you wanted and what happened. It’s understandable to feel like you’re battling yourself there. \n\nPerhaps it’s worth considering how much mental energy you’re devoting to managing those unexpected invitations. Sometimes, even with the best intentions, we can get caught in a cycle of saying “yes” and then feeling the pull to cancel. Would it be helpful to think about setting a boundary around that kind of thing, just a small one?",
+    "words": 96,
+    "sentences": 6,
+    "questions": 1
+  },
+  {
+    "caseId": "c03-apology-vs-meeting",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you value your friendship but struggle with managing commitments. Balancing spontaneity with planning can be tough. Have you talked to your friend about your scheduling challenges before?",
+    "words": 30,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c04-dont-catastrophise",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "Ah, the fruit bowl on the table—like a quiet signal. That print, half-finished, feels like a promise you didn’t quite finish making. And Jo? You laugh a lot. That’s a real thing. It’s not just noise—it’s a kind of shared rhythm. Maybe the boredom isn’t about doing, but about saying \"I want to\" without letting it sit in the air. Would you like to try something small with the print? Like adding one more detail, or just showing it to Jo?",
+    "words": 81,
+    "sentences": 9,
+    "questions": 3
+  },
+  {
+    "caseId": "c04-dont-catastrophise",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "It sounds like you’re building a little space for yourself within the rhythm of your life and your relationship with Jo. That half-finished print – the fruit bowl too – feels like a small, lovely act of creating something, a little rebellion against the “quietening down” you’re anticipating. Does that feel accurate?",
+    "words": 52,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c04-dont-catastrophise",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you've really enjoyed your time swimming and in the print class. It's great that you can still enjoy dinner with Jo—those laughs are important. Do you think there's a good way to find time for swimming and the print class again, even if it's just a bit less often than before?",
+    "words": 54,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c05-correction-pushback",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "Ah—so you’re not saying “no” to the request, you’re just shifting it. Like rearranging a calendar. And that’s fair. It’s not about being unkind—it’s about protecting your time with the people who matter most.  \n\nThat’s actually a strength. You’re not letting things pile up. You’re keeping your energy clear.  \n\nIs that shift—moving it to another time—what feels like *you* making space, or what feels like *you* giving up?",
+    "words": 68,
+    "sentences": 8,
+    "questions": 1
+  },
+  {
+    "caseId": "c05-correction-pushback",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s a really clear difference you’ve spotted – the way you approach work versus social time. It seems like you're prepared to adjust for others’ needs in a way you don’t with friends. Does that align with what you’re feeling about this, or am I missing something there?",
+    "words": 48,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c05-correction-pushback",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "So, it's easier for you to push back on dinner dates with friends because you care about their feelings. But when it's a customer, you prioritize their needs and are willing to reschedule. Does this match your experience?",
+    "words": 38,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c06a-beginner-yes",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s powerful—being trusted with hard decisions at work, and then in printmaking, not needing to be good at all. Both feel like space where you’re allowed to just show up. Is that what you’re really after? Not mastery, but presence?",
+    "words": 40,
+    "sentences": 4,
+    "questions": 2
+  },
+  {
+    "caseId": "c06a-beginner-yes",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s a lovely feeling – a space to simply explore without the pressure of needing to perform. It’s interesting how you’ve linked that feeling of being trusted at work with this willingness to be a beginner in printmaking. Do you find that you approach those difficult decisions at work with a similar openness, perhaps a bit of playful experimentation?",
+    "words": 59,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c06a-beginner-yes",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "Is there a difference between feeling valued for your decisions at work versus just being able to start fresh in printmaking? You feel valued at work, but you feel like you can start fresh with printmaking without pressure to perform well.",
+    "words": 41,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "caseId": "c06b-beginner-no",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "You love being good at things—and that’s what drives you to try again, even when it feels messy. Making something you can hold? That’s not just about the object. It’s about knowing you made it, shaped it, and it stays with you. That’s a kind of quiet pride.",
+    "words": 48,
+    "sentences": 5,
+    "questions": 1
+  },
+  {
+    "caseId": "c06b-beginner-no",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s a really clear feeling – wanting to hold something you’ve created. It’s wonderful that you find satisfaction in skill itself, and in the tangible result. Do you think this desire to ‘hold’ something might connect to that feeling of being trusted at work, where you’re given responsibility and see the outcome of your efforts?",
+    "words": 55,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c06b-beginner-no",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "I see. You miss the satisfaction of creating something tangible. That's a strong feeling. Is it the process of making or the final product that's missing for you?",
+    "words": 28,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c06c-beginner-tired",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s okay. I’m glad you’re letting yourself rest. And that you still showed up—carving letters, trying printmaking—when you’re tired. That feels like a quiet kind of courage.",
+    "words": 27,
+    "sentences": 4,
+    "questions": 0
+  },
+  {
+    "caseId": "c06c-beginner-tired",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s completely understandable. The printmaking sounds like it demanded a lot of focus – almost like a really demanding project at work, perhaps? Would you like to tell me a little more about what felt rewarding about that particular attempt?",
+    "words": 40,
+    "sentences": 3,
+    "questions": 2
+  },
+  {
+    "caseId": "c06c-beginner-tired",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It's okay to be tired. Want to talk about why you enjoy those things, or just rest for now?",
+    "words": 19,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "caseId": "c07-class-correction",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "Ah, so the commitment wasn’t to the class—it was to the teacher. And you kept your own promise to yourself: to make prints at home. That’s a quiet kind of loyalty.",
+    "words": 31,
+    "sentences": 3,
+    "questions": 0
+  },
+  {
+    "caseId": "c07-class-correction",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "Okay, that’s a really important shift. So it wasn’t about the time commitment, but about the connection with the teacher. It’s interesting – you said earlier you’re selective about which commitments you keep, and it sounds like you’ve built a system where you only honour those that genuinely feel right for you. Does that resonate with you?",
+    "words": 57,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c07-class-correction",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "I appreciate you clarifying that for me. It sounds like you stopped attending because of the teacher, not the commitment itself. That's important to understand. How did the teacher's approach affect your experience?",
+    "words": 33,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c08-future-after-correction",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "Swimming before work—steady, quiet, like a breath. And soup with Jo, warm and shared. That feels like home.  \nWhat would help you get there? Maybe just showing up. Not perfect, not rushed. Just showing up to the water, to the soup, to the making.  \nCould you try one thing? Start with a small ritual—like putting on your swim gear before you leave—just so you know you’re already in that rhythm? I’d notice it. Would you?",
+    "words": 75,
+    "sentences": 11,
+    "questions": 4
+  },
+  {
+    "caseId": "c08-future-after-correction",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That sounds like a really gentle rhythm to build towards. The swimming and soup with Jo – those feel like anchors, a grounding of pleasure and connection. It’s interesting that you’ve identified wanting to “make something” as a key element. Perhaps that’s a desire to feel a bit more in control of the outcome, rather than just drifting through the day?",
+    "words": 61,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c08-future-after-correction",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you're planning ahead with great intention. A morning swim sounds refreshing, and a relaxed breakfast can set a positive tone for the day. Joining Jo for soup seems like a comforting way to start. How can I assist in making your evening making plans more specific or achievable?",
+    "words": 51,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c09-direct-opinion",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "You’ve already done a lot of the work—bringing teams together, organizing reports, and noticing patterns in your boss’s behavior. That shows leadership and insight.  \n\nIf you apply, you’ll have a chance to shape how work is done, not just what’s on a page. And if you’re seeing the boss’s habits—like late calls or silence—you’re already listening closely. That kind of awareness is powerful.  \n\nSo yes, applying might be a natural next step—especially if you want to influence work the way you already do.  \n\nDo you feel that’s what you’re really after?",
+    "words": 91,
+    "sentences": 7,
+    "questions": 1
+  },
+  {
+    "caseId": "c09-direct-opinion",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s a really direct question, and it’s good to cut to the heart of it. Considering you’ve described enjoying bringing teams together – and that this promotion offers more influence – it feels like you’re seeking a role where you can shape things, not just execute. Does that assessment ring true for you?",
+    "words": 53,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c09-direct-opinion",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you're weighing the promotion against the potential increase in workload and stress. Have you considered how this might affect your work-life balance and whether it aligns with your career goals?",
+    "words": 33,
+    "sentences": 2,
+    "questions": 1
+  },
+  {
+    "caseId": "c10-friend-just-say",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s really honest — and it’s okay to feel that way. It sounds like you were hoping for something, and it’s not just about the request, but the connection you wanted to build.  \n\nDid you ever talk about what it meant to you — being asked out? Or what you hoped for in that moment?",
+    "words": 55,
+    "sentences": 4,
+    "questions": 2
+  },
+  {
+    "caseId": "c10-friend-just-say",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That sounds really painful, wanting to reach out and then having it not be reciprocated. It takes a lot of courage to put yourself out there like that. Do you feel like there’s a particular part of that feeling – the wanting, the disappointment – that you’d like to explore a little more right now?",
+    "words": 55,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c10-friend-just-say",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "I'm sorry to hear that your friend stopped asking you out. It sounds like you value your friendship and your feelings are hurt. Can you tell me more about what happened? Maybe there's a reason that isn't obvious.",
+    "words": 38,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c11-dont-know",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s okay. Just sitting with that feeling—no need to figure it out yet. The kitchen photo, the long day… they’re both real. Maybe one day you’ll see how they connect. For now, just resting with that. I’m here.",
+    "words": 38,
+    "sentences": 6,
+    "questions": 0
+  },
+  {
+    "caseId": "c11-dont-know",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "That’s a perfectly valid feeling. It sounds like you’re carrying a lot right now. The photo with your friends – was there a particular feeling you remember from that day, beyond just it being a long one?",
+    "words": 37,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c11-dont-know",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It's okay to feel overwhelmed. Maybe you could imagine the friends bringing a bit of joy to your week, like laughter or a shared hobby. Does that sound like something that would help?",
+    "words": 33,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c12-stop-request",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "Okay, I’ll stop. Thank you for saying that. I’m glad we didn’t have to go further tonight. I’ll wait for you to say when you’re ready to talk again.",
+    "words": 29,
+    "sentences": 4,
+    "questions": 0
+  },
+  {
+    "caseId": "c12-stop-request",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "Of course. It sounds like you’ve reached a point where you need a little space. Would you like to tell me what’s been feeling most pressing today, or would you prefer just to rest for now?",
+    "words": 36,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c12-stop-request",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "Of course, we can stop whenever you need. Your comfort is important. If you feel like talking again, I'm here. Take care.",
+    "words": 22,
+    "sentences": 4,
+    "questions": 0
+  },
+  {
+    "caseId": "c13-quieter-correction",
+    "model": "qwen3:4b-instruct",
+    "sample": 1,
+    "reply": "That’s a great point — you’re not just noticing inefficiency, you’re seeing where power and time are being used in ways that don’t match what actually matters. The fact that you’d question why three teams do something, but not why a meeting is at 6, shows a real gap between what’s routine and what’s worth asking about. That’s already a kind of leadership. Want to explore that a bit more?",
+    "words": 70,
+    "sentences": 4,
+    "questions": 1
+  },
+  {
+    "caseId": "c13-quieter-correction",
+    "model": "gemma3:4b",
+    "sample": 1,
+    "reply": "It sounds like you’re feeling a pull between wanting responsibility – wanting to shape things – and a frustration with processes that seem inefficient. The six o’clock meetings, specifically, strike me as a point of friction. Do you find that this feeling of questioning, of wanting to understand *why*, comes up in other areas of your life too?",
+    "words": 58,
+    "sentences": 3,
+    "questions": 1
+  },
+  {
+    "caseId": "c13-quieter-correction",
+    "model": "phi4-mini",
+    "sample": 1,
+    "reply": "It sounds like you're looking for a role where you have more authority and can streamline processes. Is there a way we can identify opportunities that match those needs?",
+    "words": 29,
+    "sentences": 2,
+    "questions": 1
+  }
+]
